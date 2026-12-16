@@ -79,7 +79,6 @@ local Specials = {}
 
 function Specials.batman(player, npc)
 	say(player, npc, pick(D.Batman.leaflet), "happy")
-	NPCService.PlayEmote(npc, "point")
 	reward(player, npc, 2, "🦇 ")
 end
 

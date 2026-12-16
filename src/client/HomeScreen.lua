@@ -5,6 +5,7 @@ local RunService = game:GetService("RunService")
 local ReplicatedStorage = game:GetService("ReplicatedStorage")
 
 local L = require(ReplicatedStorage:WaitForChild("Shared"):WaitForChild("Layout"))
+local Config = require(ReplicatedStorage:WaitForChild("Shared"):WaitForChild("Config"))
 local UI = require(script.Parent.UIKit)
 local C = UI.C
 
@@ -185,27 +186,80 @@ function HomeScreen.Show(callback: () -> ())
 		BackgroundTransparency = 1,
 		Parent = gui,
 	})
-	-- Leaflet-shaped title card, slightly wonky like it's been stapled to a lamppost
-	local card = UI.new("Frame", {
-		Size = UDim2.fromOffset(500, 250),
-		Position = UDim2.new(0, 0, 0.12, 0),
-		BackgroundColor3 = C.yellow,
-		Rotation = -3,
+	-- Fringe logo with "SIMULATOR" slapped underneath like a sticker
+	local LOGO = 240
+	local NAVY = Color3.fromRGB(15, 42, 72)
+	local logo
+	if Config.LOGO_IMAGE ~= "" then
+		logo = UI.new("ImageLabel", {
+			Size = UDim2.fromOffset(LOGO, LOGO),
+			Position = UDim2.new(0, 10, 0.06, 0),
+			BackgroundTransparency = 1,
+			Image = Config.LOGO_IMAGE,
+			ScaleType = Enum.ScaleType.Fit,
+			Parent = left,
+		})
+	else
+		-- fallback badge: navy circle, white lettering
+		logo = UI.new("Frame", {
+			Size = UDim2.fromOffset(LOGO, LOGO),
+			Position = UDim2.new(0, 10, 0.06, 0),
+			BackgroundColor3 = NAVY,
+			Parent = left,
+		})
+		UI.new("UICorner", { CornerRadius = UDim.new(0.5, 0), Parent = logo })
+		UI.label({
+			Size = UDim2.new(0.8, 0, 0, 40),
+			Position = UDim2.new(0.5, 0, 0.3, 0),
+			AnchorPoint = Vector2.new(0.5, 0.5),
+			Rotation = -6,
+			Text = "Edinburgh",
+			Font = Enum.Font.FredokaOne,
+			TextSize = 34,
+			TextColor3 = C.white,
+			Parent = logo,
+		})
+		UI.label({
+			Size = UDim2.new(0.9, 0, 0, 90),
+			Position = UDim2.new(0.5, 0, 0.58, 0),
+			AnchorPoint = Vector2.new(0.5, 0.5),
+			Rotation = -6,
+			Text = "fringe",
+			Font = Enum.Font.FredokaOne,
+			TextSize = 78,
+			TextColor3 = C.white,
+			Parent = logo,
+		})
+	end
+	local sim = UI.label({
+		Size = UDim2.fromOffset(330, 70),
+		Position = UDim2.new(0, LOGO + 18, 0.06, LOGO - 96),
+		Rotation = -4,
+		Text = "SIMULATOR",
+		Font = UI.TITLE,
+		TextSize = 56,
+		TextColor3 = C.yellow,
+		TextXAlignment = Enum.TextXAlignment.Left,
 		Parent = left,
 	})
-	UI.corner(card, 6)
-	UI.stroke(card, C.ink, 5)
-	UI.label({ Size = UDim2.new(1, -30, 0, 40), Position = UDim2.fromOffset(18, 12), Text = "EDINBURGH", Font = UI.TITLE, TextSize = 40, TextColor3 = C.pink, TextXAlignment = Enum.TextXAlignment.Left, Parent = card })
-	local big = UI.label({ Size = UDim2.new(1, -30, 0, 130), Position = UDim2.fromOffset(18, 48), Text = "FRINGE\nSIMULATOR", Font = UI.TITLE, TextSize = 64, TextColor3 = C.ink, TextXAlignment = Enum.TextXAlignment.Left, LineHeight = 0.9, Parent = card })
-	UI.textStroke(big, C.white, 2)
-	UI.label({ Size = UDim2.new(1, -30, 0, 50), Position = UDim2.fromOffset(18, 186), Text = TAGLINES[math.random(1, #TAGLINES)], TextSize = 18, TextColor3 = C.ink, TextXAlignment = Enum.TextXAlignment.Left, Parent = card })
-	local stamp = UI.label({ Size = UDim2.fromOffset(150, 46), Position = UDim2.new(1, -110, 0, -20), Rotation = 12, Text = "★★★★★\n'Unmissable' – My Mum", TextSize = 14, TextColor3 = C.white, BackgroundTransparency = 0, BackgroundColor3 = C.pink, Parent = card })
+	UI.textStroke(sim, C.ink, 4)
+	UI.label({
+		Size = UDim2.new(1, -30, 0, 40),
+		Position = UDim2.new(0, 14, 0.06, LOGO + 10),
+		Text = TAGLINES[math.random(1, #TAGLINES)],
+		TextSize = 20,
+		TextColor3 = C.white,
+		TextXAlignment = Enum.TextXAlignment.Left,
+		TextWrapped = true,
+		Parent = left,
+	})
+	local stamp = UI.label({ Size = UDim2.fromOffset(150, 46), Position = UDim2.new(0, LOGO + 150, 0.06, 20), Rotation = 12, Text = "★★★★★\n'Unmissable' – My Mum", TextSize = 14, TextColor3 = C.white, BackgroundTransparency = 0, BackgroundColor3 = C.pink, Parent = left })
 	UI.corner(stamp, 8)
 	UI.stroke(stamp, C.ink, 3)
 
 	local buttons = UI.new("Frame", {
 		Size = UDim2.fromOffset(320, 230),
-		Position = UDim2.new(0, 10, 0.12, 300),
+		Position = UDim2.new(0, 10, 0.06, LOGO + 64),
 		BackgroundTransparency = 1,
 		Parent = left,
 	})

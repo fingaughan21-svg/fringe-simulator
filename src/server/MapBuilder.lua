@@ -17,15 +17,16 @@ local rng = Random.new(1947) -- the year the Fringe started; fixed seed = same c
 
 local MAT = Enum.Material
 local STONE = {
-	Color3.fromRGB(112, 104, 94), Color3.fromRGB(126, 116, 102), Color3.fromRGB(98, 93, 88),
-	Color3.fromRGB(138, 126, 108), Color3.fromRGB(86, 82, 78), Color3.fromRGB(118, 110, 100),
-	Color3.fromRGB(104, 96, 84), Color3.fromRGB(92, 86, 80),
+	-- Old Town sandstone: soft honey-browns, weathered and soot-darkened in places (not Aberdeen granite)
+	Color3.fromRGB(150, 122, 96), Color3.fromRGB(138, 112, 88), Color3.fromRGB(162, 134, 104),
+	Color3.fromRGB(126, 102, 82), Color3.fromRGB(172, 146, 114), Color3.fromRGB(118, 96, 78),
+	Color3.fromRGB(144, 118, 92), Color3.fromRGB(110, 90, 74),
 }
 local SHOP_COLORS = {
 	Color3.fromRGB(32, 66, 48), Color3.fromRGB(110, 30, 36), Color3.fromRGB(28, 38, 72), Color3.fromRGB(24, 24, 26),
 	Color3.fromRGB(176, 130, 40), Color3.fromRGB(30, 90, 90), Color3.fromRGB(80, 40, 80), Color3.fromRGB(60, 30, 20),
 }
-local SLATE = Color3.fromRGB(58, 62, 68)
+local SLATE = Color3.fromRGB(64, 60, 62)
 local GLASS = Color3.fromRGB(38, 46, 56)
 local CREAM = Color3.fromRGB(236, 228, 210)
 
@@ -237,7 +238,7 @@ local function building(o: BuildingOpts)
 		Size = Vector3.new(w, h, d),
 		CFrame = at(0, h / 2, d / 2),
 		Color = color,
-		Material = rng:NextNumber() < 0.7 and MAT.Slate or MAT.Sandstone,
+		Material = rng:NextNumber() < 0.6 and MAT.Sandstone or MAT.Slate,
 		Parent = model,
 		Name = "Body",
 	})
@@ -590,10 +591,10 @@ end
 
 local function stGiles()
 	local f = folder("StGiles")
-	local stone = Color3.fromRGB(84, 80, 76)
+	local stone = Color3.fromRGB(100, 80, 62)
 	local y = L.MILE_Y
 	-- Parliament Square paving
-	box(L.PARLIAMENT_SQ.x0, y - 1, -18, L.PARLIAMENT_SQ.x1, y + 0.1, -52, Color3.fromRGB(120, 116, 110), MAT.Pavement, f, "ParliamentSquare")
+	box(L.PARLIAMENT_SQ.x0, y - 1, -18, L.PARLIAMENT_SQ.x1, y + 0.1, -52, Color3.fromRGB(136, 116, 96), MAT.Pavement, f, "ParliamentSquare")
 	-- nave
 	box(-300, y, -28, -244, y + 30, -50, stone, MAT.Slate, f, "Nave")
 	box(-300, y + 30, -30, -244, y + 36, -48, SLATE, MAT.Slate, f, "NaveRoof")
@@ -638,7 +639,7 @@ end
 
 local function tronKirk()
 	local f = folder("TronKirk")
-	local stone = Color3.fromRGB(96, 88, 80)
+	local stone = Color3.fromRGB(112, 88, 66)
 	local y = L.MILE_Y
 	local x0, x1 = L.TRON.x0, L.TRON.x1
 	box(x0, y, -20, x1, y + 24, -50, stone, MAT.Slate, f, "Kirk")
@@ -671,13 +672,13 @@ local function fringeHQ()
 	local y = L.MILE_Y
 	local x0, x1 = L.HQ.x0, L.HQ.x1
 	local w = x1 - x0
-	building({ pos = Vector3.new((x0 + x1) / 2, y, 18), normal = Vector3.new(0, 0, -1), width = w, depth = 34, height = 46, parent = f, color = Color3.fromRGB(122, 112, 98), shop = "FRINGE HQ · BOX OFFICE", shopColor = Color3.fromRGB(200, 20, 90) })
+	building({ pos = Vector3.new((x0 + x1) / 2, y, L.MILE_N), normal = Vector3.new(0, 0, -1), width = w, depth = 34, height = 46, parent = f, color = Color3.fromRGB(150, 118, 90), shop = "FRINGE HQ · BOX OFFICE", shopColor = Color3.fromRGB(200, 20, 90) })
 	-- big vertical banners
 	for _, dx in { -w / 2 + 4, w / 2 - 4 } do
-		local b = part({ Size = Vector3.new(5, 24, 0.3), Position = Vector3.new((x0 + x1) / 2 + dx, y + 26, 17.3), Color = Color3.fromRGB(230, 20, 110), Material = MAT.Fabric, Parent = f, Name = "HQBanner" })
+		local b = part({ Size = Vector3.new(5, 24, 0.3), Position = Vector3.new((x0 + x1) / 2 + dx, y + 26, L.MILE_N - 0.7), Color = Color3.fromRGB(230, 20, 110), Material = MAT.Fabric, Parent = f, Name = "HQBanner" })
 		addText(b, Enum.NormalId.Front, "F\nR\nI\nN\nG\nE", { font = Enum.Font.LuckiestGuy, color = Color3.new(1, 1, 1), pps = 12 })
 	end
-	local big = part({ Size = Vector3.new(30, 6, 0.4), Position = Vector3.new((x0 + x1) / 2, y + 14, 17.2), Color = Color3.fromRGB(255, 210, 40), Parent = f, Name = "HQSign" })
+	local big = part({ Size = Vector3.new(30, 6, 0.4), Position = Vector3.new((x0 + x1) / 2, y + 14, L.MILE_N - 0.8), Color = Color3.fromRGB(255, 210, 40), Parent = f, Name = "HQSign" })
 	addText(big, Enum.NormalId.Front, "FRINGE HQ", { font = Enum.Font.LuckiestGuy, color = Color3.fromRGB(30, 10, 40) })
 	-- mission board
 	local mb = L.MissionBoard
@@ -706,7 +707,7 @@ local function leafletCrate(pos: Vector3)
 end
 
 local SIDE_INFO = {
-	mile_north = { fixed = 18, normal = Vector3.new(0, 0, -1), baseY = 40, depth = 34 },
+	mile_north = { fixed = L.MILE_N, normal = Vector3.new(0, 0, -1), baseY = 40, depth = 34 },
 	mile_south = { fixed = -18, normal = Vector3.new(0, 0, 1), baseY = 40, depth = 32 },
 	cow_north = { fixed = -140, normal = Vector3.new(0, 0, -1), baseY = 0, depth = 30 },
 	cow_south = { fixed = -160, normal = Vector3.new(0, 0, 1), baseY = 0, depth = 40 },
@@ -737,10 +738,10 @@ local function venue(id: string)
 	local pos = Vector3.new(cx, side.baseY, side.fixed)
 	local styles = {
 		disassembly = { color = Color3.fromRGB(150, 140, 122), shopColor = Color3.fromRGB(30, 40, 80), h = 44 },
-		wheezing_horse = { color = Color3.fromRGB(100, 92, 84), shopColor = Color3.fromRGB(20, 70, 40), h = 36 },
+		wheezing_horse = { color = Color3.fromRGB(116, 92, 70), shopColor = Color3.fromRGB(20, 70, 40), h = 36 },
 		banshee_corridor = { color = Color3.fromRGB(70, 64, 60), shopColor = Color3.fromRGB(120, 10, 20), h = 64 },
-		damp_caves = { color = Color3.fromRGB(80, 76, 70), shopColor = Color3.fromRGB(50, 46, 40), h = 30 },
-		overbelly = { color = Color3.fromRGB(90, 84, 80), shopColor = Color3.fromRGB(110, 30, 160), h = 28 },
+		damp_caves = { color = Color3.fromRGB(96, 76, 56), shopColor = Color3.fromRGB(50, 46, 40), h = 30 },
+		overbelly = { color = Color3.fromRGB(106, 84, 66), shopColor = Color3.fromRGB(110, 30, 160), h = 28 },
 		pleasantish = { color = Color3.fromRGB(120, 108, 90), shopColor = Color3.fromRGB(200, 90, 40), h = 26 },
 	}
 	local st = styles[id]
@@ -820,15 +821,16 @@ function MapBuilder.Build()
 
 	local ground = folder("Ground")
 	local MY = L.MILE_Y
-	local COBBLE = Color3.fromRGB(88, 86, 84)
-	local PAVE = Color3.fromRGB(132, 128, 122)
-	local ASPHALT = Color3.fromRGB(50, 50, 54)
-	local HILL = Color3.fromRGB(82, 76, 70)
+	local MN = L.MILE_N
+	local COBBLE = Color3.fromRGB(118, 104, 92)
+	local PAVE = Color3.fromRGB(156, 142, 126)
+	local ASPHALT = Color3.fromRGB(58, 54, 54)
+	local HILL = Color3.fromRGB(112, 92, 76)
 
 	-- The Royal Mile
-	box(-460, 0, -18, 420, MY - 1, 52, HILL, MAT.Slate, ground, "MileFoundation")
-	box(-460, MY - 1, -12, 420, MY, 12, COBBLE, MAT.Cobblestone, ground, "MileSetts")
-	box(-460, MY - 1, 12, 420, MY + 0.2, 18, PAVE, MAT.Pavement, ground, "MileNorthPavement")
+	box(-460, 0, -18, 420, MY - 1, MN + 34, HILL, MAT.Slate, ground, "MileFoundation")
+	box(-460, MY - 1, -12, 420, MY, MN - 6, COBBLE, MAT.Cobblestone, ground, "MileSetts")
+	box(-460, MY - 1, MN - 6, 420, MY + 0.2, MN, PAVE, MAT.Pavement, ground, "MileNorthPavement")
 	box(-460, MY - 1, -18, 420, MY + 0.2, -12, PAVE, MAT.Pavement, ground, "MileSouthPavement")
 
 	-- Cowgate (and the low ground south of it)
@@ -850,7 +852,7 @@ function MapBuilder.Build()
 	hill(L.BLAIR.x1 + 0.5, -18, L.NIDDRY.x0 - 0.5, -139.5) -- bridge block
 	hill(L.NIDDRY.x1 + 0.5, -18, 420, -139.5) -- east block
 	-- Hunter Square paving
-	box(L.HUNTER.x0, MY - 1, L.HUNTER.z1, L.HUNTER.x1, MY + 0.15, L.HUNTER.z0, Color3.fromRGB(140, 132, 120), MAT.Pavement, ground, "HunterSquare")
+	box(L.HUNTER.x0, MY - 1, L.HUNTER.z1, L.HUNTER.x1, MY + 0.15, L.HUNTER.z0, Color3.fromRGB(156, 132, 106), MAT.Pavement, ground, "HunterSquare")
 
 	-- Blair Street: steep setts from Hunter Square down to the Cowgate
 	local bx = (L.BLAIR.x0 + L.BLAIR.x1) / 2
@@ -863,7 +865,7 @@ function MapBuilder.Build()
 	local B = L.BRIDGE
 	box(B.x0, MY - 1, -18, B.x1, MY, B.zEnd, ASPHALT, MAT.Asphalt, ground, "SouthBridgeRoad")
 	box(B.x0, 0, -160.5, B.x1, MY - 1, B.zEnd, HILL, MAT.Slate, ground, "BridgeSouthBank")
-	box(B.x0, MY - 6, -139.5, B.x1, MY - 1, -160.5, Color3.fromRGB(100, 94, 86), MAT.Slate, ground, "BridgeDeck")
+	box(B.x0, MY - 6, -139.5, B.x1, MY - 1, -160.5, Color3.fromRGB(116, 94, 72), MAT.Slate, ground, "BridgeDeck")
 	for _, xFace in { B.x0 - 0.2, B.x1 + 0.2 } do
 		-- arch ring over the Cowgate
 		local segs = 12
@@ -872,27 +874,27 @@ function MapBuilder.Build()
 			local a1 = math.pi * (i + 1) / segs
 			local p0 = Vector3.new(xFace, 24 + 10 * math.sin(a0), -150 + 10 * math.cos(a0))
 			local p1 = Vector3.new(xFace, 24 + 10 * math.sin(a1), -150 + 10 * math.cos(a1))
-			ramp(p0, p1, 1.4, 2.2, Color3.fromRGB(120, 112, 100), MAT.Slate, ground, "ArchRing")
+			ramp(p0, p1, 1.4, 2.2, Color3.fromRGB(136, 112, 86), MAT.Slate, ground, "ArchRing")
 		end
-		box(xFace - 0.7, 0, -160.2, xFace + 0.7, 24, -158.6, Color3.fromRGB(110, 104, 94), MAT.Slate, ground, "ArchPier")
-		box(xFace - 0.7, 0, -141.4, xFace + 0.7, 24, -139.8, Color3.fromRGB(110, 104, 94), MAT.Slate, ground, "ArchPier")
-		box(xFace - 0.7, 24, -160.2, xFace + 0.7, 34, -156, Color3.fromRGB(110, 104, 94), MAT.Slate, ground, "Spandrel")
-		box(xFace - 0.7, 24, -144, xFace + 0.7, 34, -139.8, Color3.fromRGB(110, 104, 94), MAT.Slate, ground, "Spandrel")
+		box(xFace - 0.7, 0, -160.2, xFace + 0.7, 24, -158.6, Color3.fromRGB(126, 104, 80), MAT.Slate, ground, "ArchPier")
+		box(xFace - 0.7, 0, -141.4, xFace + 0.7, 24, -139.8, Color3.fromRGB(126, 104, 80), MAT.Slate, ground, "ArchPier")
+		box(xFace - 0.7, 24, -160.2, xFace + 0.7, 34, -156, Color3.fromRGB(126, 104, 80), MAT.Slate, ground, "Spandrel")
+		box(xFace - 0.7, 24, -144, xFace + 0.7, 34, -139.8, Color3.fromRGB(126, 104, 80), MAT.Slate, ground, "Spandrel")
 		-- parapet so you can lean over and look down at the Cowgate
-		box(xFace - 0.7, MY, -139.5, xFace + 0.7, MY + 3.6, -162.5, Color3.fromRGB(120, 112, 100), MAT.Slate, ground, "Parapet")
+		box(xFace - 0.7, MY, -139.5, xFace + 0.7, MY + 3.6, -162.5, Color3.fromRGB(136, 112, 86), MAT.Slate, ground, "Parapet")
 	end
 	lamppost(Vector3.new(46, 0, -150))
 
 	-- The Bridge Steps: down from South Bridge to the Cowgate
 	local S = L.STEPS
 	local sz = (S.z0 + S.z1) / 2
-	ramp(Vector3.new(S.xTop, MY, sz), Vector3.new(S.xBottom, 0.2, sz), S.z1 - S.z0, 2, Color3.fromRGB(110, 104, 96), MAT.Slate, ground, "BridgeStepsRamp")
+	ramp(Vector3.new(S.xTop, MY, sz), Vector3.new(S.xBottom, 0.2, sz), S.z1 - S.z0, 2, Color3.fromRGB(126, 104, 82), MAT.Slate, ground, "BridgeStepsRamp")
 	local nSteps = 40
 	for i = 0, nSteps - 1 do
 		local t = (i + 0.5) / nSteps
 		local x = S.xTop + (S.xBottom - S.xTop) * t
 		local y = MY * (1 - t)
-		part({ Size = Vector3.new(2, 0.6, S.z1 - S.z0), Position = Vector3.new(x, y + 0.2, sz), Color = Color3.fromRGB(128, 122, 112), Material = MAT.Slate, Parent = ground, Name = "Step", CanCollide = false })
+		part({ Size = Vector3.new(2, 0.6, S.z1 - S.z0), Position = Vector3.new(x, y + 0.2, sz), Color = Color3.fromRGB(144, 122, 98), Material = MAT.Slate, Parent = ground, Name = "Step", CanCollide = false })
 	end
 	for i = 0, 7 do
 		local xa = S.xTop + i * 10
@@ -904,23 +906,24 @@ function MapBuilder.Build()
 	-- parapet on the Cowgate side
 	local parA = Vector3.new(S.xTop, MY + 2, S.z1 + 0.6)
 	local parB = Vector3.new(S.xBottom - 8, 2 + MY * 8 / (S.xBottom - S.xTop), S.z1 + 0.6)
-	ramp(parA, parB, 1, 4, Color3.fromRGB(120, 112, 100), MAT.Slate, ground, "StepsParapet")
+	ramp(parA, parB, 1, 4, Color3.fromRGB(136, 112, 86), MAT.Slate, ground, "StepsParapet")
 	local stepSign = part({ Size = Vector3.new(10, 2, 0.3), Position = Vector3.new(S.xBottom - 2, 8, S.z1 + 0.2), Color = Color3.fromRGB(20, 40, 80), Parent = ground, Name = "StepsSign" })
 	addText(stepSign, Enum.NormalId.Back, "↑ SOUTH BRIDGE (VIA 400 STEPS)", { font = Enum.Font.SourceSansBold })
 
 	-- North Bridge stub (closed, naturally)
-	box(B.x0, MY - 1, 18, B.x1, MY, 64, ASPHALT, MAT.Asphalt, ground, "NorthBridgeStub")
-	box(B.x0, 0, 18, B.x1, MY - 1, 64, HILL, MAT.Slate, ground, "NorthBridgeBase")
-	barrier(Vector3.new(B.x0 + 1, MY, 56), Vector3.new(B.x1 - 1, MY, 56), "NORTH BRIDGE: REFURB (EST. 2031)")
-	invisibleWall(B.x0, MY, 57, B.x1, MY + 30, 58)
+	local NB = MN - 18 -- shift for everything up North Bridge
+	box(B.x0, MY - 1, MN, B.x1, MY, 64 + NB, ASPHALT, MAT.Asphalt, ground, "NorthBridgeStub")
+	box(B.x0, 0, MN, B.x1, MY - 1, 64 + NB, HILL, MAT.Slate, ground, "NorthBridgeBase")
+	barrier(Vector3.new(B.x0 + 1, MY, 56 + NB), Vector3.new(B.x1 - 1, MY, 56 + NB), "NORTH BRIDGE: REFURB (EST. 2031)")
+	invisibleWall(B.x0, MY, 57 + NB, B.x1, MY + 30, 58 + NB)
 	-- the big hotel with the clock tower at the far end of North Bridge (its clock famously runs 3 minutes fast)
-	local hotel = building({ pos = Vector3.new(46, 0, 64), normal = Vector3.new(0, 0, -1), width = 60, depth = 40, height = 96, parent = folder("Landmarks"), color = Color3.fromRGB(120, 108, 92), windowStart = 44, noRoof = true })
-	box(34, 96, 64, 58, 126, 86, Color3.fromRGB(120, 108, 92), MAT.Slate, hotel, "ClockTower")
+	local hotel = building({ pos = Vector3.new(46, 0, 64 + NB), normal = Vector3.new(0, 0, -1), width = 60, depth = 40, height = 96, parent = folder("Landmarks"), color = Color3.fromRGB(132, 108, 88), windowStart = 44, noRoof = true })
+	box(34, 96, 64 + NB, 58, 126, 86 + NB, Color3.fromRGB(132, 108, 88), MAT.Slate, hotel, "ClockTower")
 	for i = 1, 4 do
 		local w = 22 - i * 4
-		box(46 - w / 2, 126 + (i - 1) * 4, 75 - w / 2, 46 + w / 2, 130 + (i - 1) * 4, 75 + w / 2, SLATE, MAT.Slate, hotel, "TowerCap")
+		box(46 - w / 2, 126 + (i - 1) * 4, 75 + NB - w / 2, 46 + w / 2, 130 + (i - 1) * 4, 75 + NB + w / 2, SLATE, MAT.Slate, hotel, "TowerCap")
 	end
-	local clockFace = part({ Size = Vector3.new(8, 8, 0.3), Position = Vector3.new(46, 114, 63.8), Color = CREAM, Parent = hotel, Name = "HotelClock" })
+	local clockFace = part({ Size = Vector3.new(8, 8, 0.3), Position = Vector3.new(46, 114, 63.8 + NB), Color = CREAM, Parent = hotel, Name = "HotelClock" })
 	addText(clockFace, Enum.NormalId.Front, "🕒\n(3 MINS FAST)", { font = Enum.Font.SourceSansBold, color = Color3.new(0, 0, 0) })
 
 	---------------------------------------------------------------------
@@ -936,7 +939,7 @@ function MapBuilder.Build()
 		return { L.Venues[id].x0, L.Venues[id].x1 }
 	end
 
-	row({ axis = "x", fixed = 18, from = -400, to = 360, normal = Vector3.new(0, 0, -1), baseY = MY, depth = 34, hMin = 34, hMax = 62,
+	row({ axis = "x", fixed = MN, from = -400, to = 360, normal = Vector3.new(0, 0, -1), baseY = MY, depth = 34, hMin = 34, hMax = 62,
 		shops = MILE_SHOPS, closeChance = 0.35, parent = mileN,
 		reserved = { { L.HQ.x0, L.HQ.x1 }, vr("disassembly"), vr("wheezing_horse"), { B.x0, B.x1 } } })
 	row({ axis = "x", fixed = -18, from = -400, to = 360, normal = Vector3.new(0, 0, 1), baseY = MY, depth = 32, hMin = 34, hMax = 62,
@@ -978,11 +981,11 @@ function MapBuilder.Build()
 		local s = Vector3.new(rng:NextNumber(60, 120), rng:NextNumber(40, 90), rng:NextNumber(60, 120))
 		part({ Size = s, CFrame = CFrame.new(-640 + rng:NextNumber(-60, 60), s.Y / 2 - 10, rng:NextNumber(-80, 80)) * CFrame.Angles(rng:NextNumber(-0.2, 0.2), rng:NextNumber(0, 3), rng:NextNumber(-0.2, 0.2)), Color = Color3.fromRGB(58, 56, 54), Material = MAT.Rock, Parent = far, Name = "CastleRock" })
 	end
-	box(-700, 85, -60, -590, 120, 60, Color3.fromRGB(100, 94, 86), MAT.Slate, far, "CastleWalls")
-	box(-680, 120, -30, -620, 140, 20, Color3.fromRGB(96, 90, 82), MAT.Slate, far, "CastlePalace")
-	part({ Size = Vector3.new(30, 50, 50), Shape = Enum.PartType.Cylinder, CFrame = CFrame.new(-585, 100, 20) * CFrame.Angles(0, 0, math.pi / 2), Color = Color3.fromRGB(104, 98, 90), Material = MAT.Slate, Parent = far, Name = "HalfMoonBattery" })
+	box(-700, 85, -60, -590, 120, 60, Color3.fromRGB(116, 94, 72), MAT.Slate, far, "CastleWalls")
+	box(-680, 120, -30, -620, 140, 20, Color3.fromRGB(112, 90, 68), MAT.Slate, far, "CastlePalace")
+	part({ Size = Vector3.new(30, 50, 50), Shape = Enum.PartType.Cylinder, CFrame = CFrame.new(-585, 100, 20) * CFrame.Angles(0, 0, math.pi / 2), Color = Color3.fromRGB(120, 98, 76), Material = MAT.Slate, Parent = far, Name = "HalfMoonBattery" })
 	for i = -5, 5 do
-		box(-591, 120, i * 10 - 2, -589, 124, i * 10 + 2, Color3.fromRGB(100, 94, 86), MAT.Slate, far, "Crenel")
+		box(-591, 120, i * 10 - 2, -589, 124, i * 10 + 2, Color3.fromRGB(116, 94, 72), MAT.Slate, far, "Crenel")
 	end
 	part({ Size = Vector3.new(1, 30, 1), Position = Vector3.new(-650, 155, -5), Color = Color3.fromRGB(200, 200, 200), Parent = far, Name = "Flagpole" })
 	local flag = part({ Size = Vector3.new(0.3, 8, 13), Position = Vector3.new(-650, 166, 2), Color = Color3.fromRGB(0, 94, 184), Material = MAT.Fabric, Parent = far, Name = "Saltire" })
@@ -1008,8 +1011,8 @@ function MapBuilder.Build()
 
 	-- Street stage on the Mile
 	local stage = folder("Stage")
-	box(190, MY, 12.5, 214, MY + 1.5, 17.8, Color3.fromRGB(30, 30, 34), MAT.WoodPlanks, stage, "StagePlatform")
-	local backdrop = part({ Size = Vector3.new(24, 8, 0.4), Position = Vector3.new(202, MY + 6, 17.7), Color = Color3.fromRGB(230, 20, 110), Material = MAT.Fabric, Parent = stage, Name = "Backdrop" })
+	box(190, MY, MN - 5.5, 214, MY + 1.5, MN - 0.2, Color3.fromRGB(30, 30, 34), MAT.WoodPlanks, stage, "StagePlatform")
+	local backdrop = part({ Size = Vector3.new(24, 8, 0.4), Position = Vector3.new(202, MY + 6, MN - 0.3), Color = Color3.fromRGB(230, 20, 110), Material = MAT.Fabric, Parent = stage, Name = "Backdrop" })
 	addText(backdrop, Enum.NormalId.Front, "STREET EVENTS\nfeat. A Man Playing Wonderwall", { font = Enum.Font.LuckiestGuy, color = Color3.new(1, 1, 1) })
 
 	---------------------------------------------------------------------
@@ -1020,7 +1023,7 @@ function MapBuilder.Build()
 	end
 	for x = -320, 280, 40 do
 		if not (x > B.x0 - 2 and x < B.x1 + 2) and not (x > 188 and x < 216) then
-			lamppost(Vector3.new(x, MY + 0.2, 15.5), true)
+			lamppost(Vector3.new(x, MY + 0.2, MN - 2.5), true)
 		end
 		if not blockedSouth(x) then
 			lamppost(Vector3.new(x + 20, MY + 0.2, -15.5), true)
@@ -1035,7 +1038,7 @@ function MapBuilder.Build()
 	lamppost(Vector3.new(L.HUNTER.x1 - 3, MY + 0.15, L.HUNTER.z0 + 3))
 
 	for _, x in { -300, -175, -40, 70, 150, 250 } do
-		overflowingBin(Vector3.new(x, MY + 0.2, 16))
+		overflowingBin(Vector3.new(x, MY + 0.2, MN - 2))
 	end
 	for _, x in { -60, 20, 180 } do
 		overflowingBin(Vector3.new(x, MY + 0.2, -16))
@@ -1046,14 +1049,14 @@ function MapBuilder.Build()
 	end
 
 	for x = -300, 260, 70 do
-		bunting(x, MY + 22, -16, 16)
+		bunting(x, MY + 22, -16, MN - 2)
 	end
 	bunting(-230, 24, -158, -142)
 	bunting(160, 24, -158, -142)
 
 	-- Street name signs, Edinburgh style
 	local N, S2 = Vector3.new(0, 0, 1), Vector3.new(0, 0, -1)
-	streetSign(Vector3.new(-150, MY + 12, 17.55), S2, "HIGH STREET")
+	streetSign(Vector3.new(-150, MY + 12, MN - 0.45), S2, "HIGH STREET")
 	streetSign(Vector3.new(150, MY + 12, -17.55), N, "HIGH STREET")
 	streetSign(Vector3.new(105, MY + 12, -17.55), N, "NIDDRY STREET ↓")
 	streetSign(Vector3.new(70, MY + 12, -17.55), N, "← SOUTH BRIDGE")
@@ -1066,20 +1069,20 @@ function MapBuilder.Build()
 	end
 	streetSign(Vector3.new(-120, 11, -159.55), N, "COWGATE")
 
-	scatterLitter({ x0 = -330, x1 = 290, z0 = -17, z1 = 17 }, 220, MY + 0.2)
+	scatterLitter({ x0 = -330, x1 = 290, z0 = -17, z1 = MN - 1 }, 280, MY + 0.2)
 	scatterLitter({ x0 = -330, x1 = 290, z0 = -159, z1 = -141 }, 90, 0.2)
 	scatterLitter(L.HUNTER, 25, MY + 0.15)
 
 	---------------------------------------------------------------------
 	-- Edges of the world (closed roads, obviously)
 	---------------------------------------------------------------------
-	barrier(Vector3.new(L.X_MIN, MY + 0.2, -16), Vector3.new(L.X_MIN, MY + 0.2, 16), "LAWNMARKET: CLOSED FOR TATTOO SEATING")
-	barrier(Vector3.new(L.X_MAX, MY + 0.2, -16), Vector3.new(L.X_MAX, MY + 0.2, 16), "CANONGATE: TOO FAR FOR TOURISTS")
+	barrier(Vector3.new(L.X_MIN, MY + 0.2, -16), Vector3.new(L.X_MIN, MY + 0.2, MN - 2), "LAWNMARKET: CLOSED FOR TATTOO SEATING")
+	barrier(Vector3.new(L.X_MAX, MY + 0.2, -16), Vector3.new(L.X_MAX, MY + 0.2, MN - 2), "CANONGATE: TOO FAR FOR TOURISTS")
 	barrier(Vector3.new(L.X_MIN, 0.2, -158), Vector3.new(L.X_MIN, 0.2, -142), "GRASSMARKET: STAG DO IN PROGRESS")
 	barrier(Vector3.new(L.X_MAX, 0.2, -158), Vector3.new(L.X_MAX, 0.2, -142), "HOLYROOD RD: IT'S JUST FLATS")
 	barrier(Vector3.new(B.x0 + 1, MY, B.zEnd + 10), Vector3.new(B.x1 - 1, MY, B.zEnd + 10), "ROADWORKS (SINCE 2019)")
-	invisibleWall(L.X_MIN - 2, MY, -18, L.X_MIN - 1, MY + 40, 18)
-	invisibleWall(L.X_MAX + 1, MY, -18, L.X_MAX + 2, MY + 40, 18)
+	invisibleWall(L.X_MIN - 2, MY, -18, L.X_MIN - 1, MY + 40, MN)
+	invisibleWall(L.X_MAX + 1, MY, -18, L.X_MAX + 2, MY + 40, MN)
 	invisibleWall(L.X_MIN - 2, 0, -160, L.X_MIN - 1, 40, -140)
 	invisibleWall(L.X_MAX + 1, 0, -160, L.X_MAX + 2, 40, -140)
 	invisibleWall(B.x0, MY, B.zEnd + 8, B.x1, MY + 40, B.zEnd + 9)

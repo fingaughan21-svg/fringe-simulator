@@ -142,11 +142,25 @@ D.StopDead = {
 
 -- Special characters
 D.Batman = {
-	ambient = { "I'm Batman.", "Photos are £2, citizen.", "Gotham's got nothing on the Cowgate on a Saturday.",
-		"*poses heroically beside a bin*", "Justice never sleeps. Neither does the Grassmarket." },
-	leaflet = { "I'm Batman. I don't need a leaflet. I need a fiver for the photo.",
-		"A comedy? Crime is no laughing matter. ...What time's it on?",
-		"I'll take it. For the Batcave. Which is a flat in Gorgie." },
+	ambient = {
+		"Uuuuuurrrrghh...",
+		"Mmmrrrfff... ah'm Batman... *hic*",
+		"Whit ye lookin' at? ...Ah'm Batman.",
+		"Hhnnnngh. Gotham. GOTHAM. ...Leith.",
+		"Ah'll gie ye a Bat-skelp, so ah will.",
+		"Uuurgh... where's ma Bat-Buckfast...",
+		"Ye want a photie? Two quid. Or ah'll greet.",
+		"Gonnae no' stand there. Gonnae no'.",
+		"*slumps against the Mercat Cross* ...Nananana...",
+		"Mon then. MON THEN. ...Naw, ah'm tired.",
+	},
+	leaflet = {
+		"Uuuuurrrghh... a leaflet... fur the Batman? ...Cheers pal.",
+		"Ye leafletin' the Batman? Brave. Awfy brave. Uuurgh.",
+		"Gie's it here. *stuffs it in utility belt beside a sausage roll*",
+		"Ah'll come tae yer show. Ah'll be in the back. In the DARK. Hhhrrrnngh.",
+		"Mmmrrff... is there a bar? ...Aye, ah'll be there.",
+	},
 	name = "Royal Mile Batman (unofficial)",
 }
 
@@ -251,7 +265,7 @@ D.Weather = {
 }
 
 D.SpecialAnnounce = {
-	batman = "SIGHTING: Royal Mile Batman is posing by the Mercat Cross. Photos £2.",
+	batman = "SIGHTING: Royal Mile Batman is slumped by the Mercat Cross. Approach with caution. Photos £2.",
 	muscle = "SIGHTING: The Tank Top Titan is marching the Mile. Stay hydrated. Stay out of his way.",
 	posh = "SIGHTING: A pack of posh students has been released onto the Mile. Do not make eye contact.",
 	ned = "ALERT: Someone's trying to nick a bike on the Cowgate! Go and have a word.",

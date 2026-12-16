@@ -433,6 +433,13 @@ function NPCService.SetMood(npc, mood: string)
 	refreshMoodGui(npc)
 end
 
+local activeBubbles = 0
+local MAX_AMBIENT_BUBBLES = 2 -- background chatter never stacks up on screen
+
+function NPCService.ActiveBubbles(): number
+	return activeBubbles
+end
+
 function NPCService.Bubble(npc, text: string, duration: number?)
 	if not npc.head or not npc.head.Parent then
 		return
@@ -445,7 +452,7 @@ function NPCService.Bubble(npc, text: string, duration: number?)
 	bb.Name = "Bubble"
 	bb.Size = UDim2.fromOffset(230, 64)
 	bb.StudsOffsetWorldSpace = Vector3.new(0, 4.6, 0)
-	bb.MaxDistance = 60
+	bb.MaxDistance = 45
 	bb.LightInfluence = 0
 	local frame = Instance.new("TextLabel")
 	frame.Size = UDim2.fromScale(1, 1)
@@ -475,7 +482,19 @@ function NPCService.Bubble(npc, text: string, duration: number?)
 	s.Parent = frame
 	bb.Adornee = npc.head
 	bb.Parent = npc.head
+	activeBubbles += 1
+	bb.Destroying:Once(function()
+		activeBubbles -= 1
+	end)
 	Debris:AddItem(bb, duration or 4)
+end
+
+-- Ambient chatter: skipped when the street already has enough speech bubbles.
+function NPCService.AmbientBubble(npc, text: string, duration: number?)
+	if activeBubbles >= MAX_AMBIENT_BUBBLES then
+		return
+	end
+	NPCService.Bubble(npc, text, duration)
 end
 
 ---------------------------------------------------------------------------
@@ -826,9 +845,9 @@ function NPCService._Run(npc)
 		else
 			local target = pickWanderTarget(npc)
 			walkTo(npc, target, 20)
-			if npc.kind == "tourist" and math.random() < 0.3 then
+			if npc.kind == "tourist" and math.random() < 0.12 then
 				-- the classic: stopping dead in the middle of the pavement
-				NPCService.Bubble(npc, pick(D.StopDead), 4)
+				NPCService.AmbientBubble(npc, pick(D.StopDead), 4)
 				task.wait(math.random(3, 6))
 			else
 				task.wait(math.random() * 1.5)
@@ -912,7 +931,7 @@ function NPCService.Init()
 	npcFolder.Parent = workspace
 
 	-- Permanent characters
-	NPCService.Morag = NPCService.Spawn("morag", Vector3.new(-80, L.MILE_Y, 15.5), {
+	NPCService.Morag = NPCService.Spawn("morag", Vector3.new(-80, L.MILE_Y, L.MILE_N - 2.5), {
 		static = true, facing = Vector3.new(0, 0, -1), name = D.Morag.name, title = "Morag · Fringe HQ", icon = "📋",
 		promptText = "Talk", pose = "wave", mood = "meh",
 	})

@@ -14,6 +14,11 @@ Config.MISS_EXIT_RANGE = 17 -- ...and counts as missed if they leave this range 
 Config.SHOW_RUN_SECONDS = 120 -- how long a booked act runs
 Config.INCOME_TICK = 5 -- seconds between venue payouts
 
+-- Homescreen logo. Upload assets/fringe-logo.png in Studio (Asset Manager / Creator Hub → Decals)
+-- and paste the image's id here, e.g. "rbxassetid://1234567890". Left empty, the homescreen
+-- draws a look-alike circular badge out of UI frames instead.
+Config.LOGO_IMAGE = ""
+
 Config.Ranks = {
 	{ name = "Leafleter", xp = 0, perk = "Hand out leaflets on the Royal Mile. Try not to get shouted at." },
 	{ name = "Street Promoter", xp = 120, perk = "+50% pay per leaflet. Cowgate night shifts and bike-theft call-outs unlocked." },

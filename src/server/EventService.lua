@@ -23,20 +23,20 @@ local pick = D.Pick
 local atmosphere: Atmosphere
 local clouds: Clouds?
 
-local BASE = { density = 0.32, haze = 1.6, brightness = 2.2, cover = 0.82, color = Color3.fromRGB(190, 196, 206) }
+local BASE = { density = 0.32, haze = 1.6, brightness = 2.2, cover = 0.82, color = Color3.fromRGB(205, 196, 186) }
 local WEATHER = {
 	clear = BASE,
-	rain = { density = 0.42, haze = 2.2, brightness = 1.5, cover = 0.96, color = Color3.fromRGB(160, 168, 180) },
-	haar = { density = 0.66, haze = 3.2, brightness = 1.8, cover = 0.9, color = Color3.fromRGB(215, 218, 222) },
-	sun = { density = 0.22, haze = 0.8, brightness = 3.2, cover = 0.45, color = Color3.fromRGB(200, 210, 230) },
+	rain = { density = 0.42, haze = 2.2, brightness = 1.5, cover = 0.96, color = Color3.fromRGB(170, 168, 168) },
+	haar = { density = 0.66, haze = 3.2, brightness = 1.8, cover = 0.9, color = Color3.fromRGB(218, 214, 208) },
+	sun = { density = 0.22, haze = 0.8, brightness = 3.2, cover = 0.45, color = Color3.fromRGB(220, 206, 186) },
 }
 
 function EventService.SetupLighting()
 	Lighting.ClockTime = 16.3
 	Lighting.GeographicLatitude = 56
 	Lighting.Brightness = BASE.brightness
-	Lighting.Ambient = Color3.fromRGB(80, 80, 92)
-	Lighting.OutdoorAmbient = Color3.fromRGB(128, 128, 138)
+	Lighting.Ambient = Color3.fromRGB(92, 84, 80)
+	Lighting.OutdoorAmbient = Color3.fromRGB(140, 128, 118)
 	Lighting.EnvironmentDiffuseScale = 0.6
 	Lighting.EnvironmentSpecularScale = 0.5
 	Lighting.GlobalShadows = true
@@ -49,14 +49,14 @@ function EventService.SetupLighting()
 	atmosphere.Density = BASE.density
 	atmosphere.Offset = 0.1
 	atmosphere.Color = BASE.color
-	atmosphere.Decay = Color3.fromRGB(110, 116, 128)
+	atmosphere.Decay = Color3.fromRGB(132, 116, 102)
 	atmosphere.Glare = 0
 	atmosphere.Haze = BASE.haze
 	atmosphere.Parent = Lighting
 	local cc = Instance.new("ColorCorrectionEffect")
-	cc.Saturation = -0.1
+	cc.Saturation = 0.02
 	cc.Contrast = 0.06
-	cc.TintColor = Color3.fromRGB(245, 245, 255)
+	cc.TintColor = Color3.fromRGB(255, 246, 232)
 	cc.Parent = Lighting
 	local bloom = Instance.new("BloomEffect")
 	bloom.Intensity = 0.35
@@ -163,17 +163,17 @@ end
 
 local function ambientLoop()
 	while true do
-		task.wait(2.5)
+		task.wait(7 + math.random() * 3)
 		local candidates = {}
 		for _, npc in NPCService.All() do
-			if AMBIENT[npc.kind] and not npc.dead and nearAPlayer(npc.root.Position, 70) then
+			if AMBIENT[npc.kind] and not npc.dead and nearAPlayer(npc.root.Position, 40) then
 				table.insert(candidates, npc)
 			end
 		end
 		if #candidates > 0 then
 			local npc = candidates[math.random(1, #candidates)]
 			if os.clock() > npc.busyUntil and not npc.head:FindFirstChild("Bubble") then
-				NPCService.Bubble(npc, pick(AMBIENT[npc.kind]), 4)
+				NPCService.AmbientBubble(npc, pick(AMBIENT[npc.kind]), 4)
 			end
 		end
 	end
@@ -340,7 +340,7 @@ function EventService.StartBikeTheft(owner: Player?, onResult: ((boolean, Player
 			if not ned.head:FindFirstChild("Bubble") then
 				NPCService.Bubble(ned, pick({ "*rattles bike lock*", "Come oan, come oan...", "Whit's the code, eh?", "It's ma cousin's, honest." }), 3)
 			end
-			task.wait(4)
+			task.wait(9)
 			if os.clock() - t0 > 180 then
 				endTheft(false, nil)
 				return
@@ -374,7 +374,7 @@ function Spawners.batman()
 	end
 	active.batman = NPCService.Spawn("batman", L.BatmanSpot, {
 		static = true, facing = Vector3.new(0, 0, 1), name = D.Batman.name, title = "Royal Mile Batman", icon = "🦇",
-		pose = "point", lifetime = 200, mood = "happy",
+		lifetime = 200, mood = "happy",
 	})
 	return true
 end

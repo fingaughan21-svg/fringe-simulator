@@ -7,7 +7,7 @@
 local L = {}
 
 L.MILE_Y = 40
-L.MILE_HALF = 18 -- street spans Z -18..18
+L.MILE_N = 30 -- north building line; the Mile spans Z -18..30 (wider and more open than the closes and the Cowgate)
 L.X_MIN = -340
 L.X_MAX = 300
 
@@ -26,7 +26,7 @@ L.HQ = { x0 = -112, x1 = -56 }
 
 -- Rectangles NPCs wander inside
 L.Zones = {
-	mile = { x0 = -320, x1 = 280, z0 = -12, z1 = 12, y = 40 },
+	mile = { x0 = -320, x1 = 280, z0 = -12, z1 = 24, y = 40 },
 	cowgate = { x0 = -320, x1 = 280, z0 = -157, z1 = -143, y = 0 },
 	hunter = { x0 = -6, x1 = 24, z0 = -56, z1 = -24, y = 40 },
 }
@@ -41,17 +41,17 @@ L.Venues = {
 	pleasantish = { side = "cow_south", x0 = 214, x1 = 276 },
 }
 
-L.Spawn = Vector3.new(-84, 41, 6)
-L.MissionBoard = Vector3.new(-92, 40, 15)
+L.Spawn = Vector3.new(-84, 41, 16)
+L.MissionBoard = Vector3.new(-92, 40, 27)
 L.LeafletCrates = {
-	Vector3.new(-70, 40, 15),
+	Vector3.new(-70, 40, 27),
 	Vector3.new(100, 0, -142.2),
 }
 L.MercatCross = Vector3.new(-226, 40, -26)
 L.BatmanSpot = Vector3.new(-214, 40, -10)
 L.PiperSpot = Vector3.new(8, 40, -36)
-L.StatueSpot = Vector3.new(-160, 40, 13)
-L.BuskerSpot = Vector3.new(202, 41.5, 15)
+L.StatueSpot = Vector3.new(-160, 40, 25)
+L.BuskerSpot = Vector3.new(202, 41.5, 27)
 L.BikeSpots = {
 	Vector3.new(-40, 0, -143),
 	Vector3.new(-200, 0, -157),
@@ -60,8 +60,8 @@ L.BikeSpots = {
 
 -- Homescreen camera flight
 L.CameraPath = {
-	CFrame.lookAt(Vector3.new(-330, 75, 0), Vector3.new(0, 45, 0)),
-	CFrame.lookAt(Vector3.new(-120, 60, -4), Vector3.new(60, 45, -20)),
+	CFrame.lookAt(Vector3.new(-330, 75, 6), Vector3.new(0, 45, 6)),
+	CFrame.lookAt(Vector3.new(-120, 60, 2), Vector3.new(60, 45, -14)),
 	CFrame.lookAt(Vector3.new(20, 70, -60), Vector3.new(46, 20, -160)),
 	CFrame.lookAt(Vector3.new(90, 30, -150), Vector3.new(-120, 15, -150)),
 }
