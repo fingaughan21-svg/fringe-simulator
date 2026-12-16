@@ -17,7 +17,7 @@ Config.INCOME_TICK = 5 -- seconds between venue payouts
 -- Homescreen logo. Upload assets/fringe-logo.png in Studio (Asset Manager / Creator Hub → Decals)
 -- and paste the image's id here, e.g. "rbxassetid://1234567890". Left empty, the homescreen
 -- draws a look-alike circular badge out of UI frames instead.
-Config.LOGO_IMAGE = ""
+Config.LOGO_IMAGE = "rbxassetid://112247999211326"
 
 Config.Ranks = {
 	{ name = "Leafleter", xp = 0, perk = "Hand out leaflets on the Royal Mile. Try not to get shouted at." },
